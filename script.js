@@ -1,361 +1,217 @@
-/* بورتفوليو ايمن — نجوم متحركة، ظهور عند التمرير، عدّادات، ميلان ثلاثي الأبعاد، تبديل لغة عربي/EN */
-(function () {
+(() => {
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ===== تبديل اللغة عربي / EN ===== */
-  var I18N = {
+  const translations = {
     ar: {
-      _title: "ايمن — مطوّر منصات تعليمية وتطبيقات ذكاء اصطناعي",
-      _name: "ايمن",
-      brand: "ايمن", brand_aria: "ايمن — الصفحة الرئيسية", nav_aria: "أقسام الموقع",
-      nav_projects: "المشاريع", nav_services: "الخدمات", nav_skills: "المهارات", nav_contact: "كلمني",
-      hero_eyebrow: "✦ أهلاً بيك في مساحتي",
-      hero_role: "مطوّر منصات تعليمية وتطبيقات ذكاء اصطناعي",
-      hero_tagline: "أبني منتجات ويب كاملة من الفكرة إلى الإطلاق — واجهات عربية سهلة، أمان عالٍ، واختبارات آلية تثبت أن كل شيء يعمل قبل أن يصل إليك.",
-      hero_cta_work: "شوف شغلي", hero_cta_contact: "كلمني", scroll_aria: "انزل لأسفل",
-      stats_aria: "أرقام سريعة",
-      stat_projects: "مشروعان كاملان", stat_tests: "اختبار آلي ناجح",
-      stat_rtl: "واجهات عربية كاملة", stat_security: "أمان حسابات وبيانات عالٍ",
-      projects_eyebrow: "✦ المشاريع", projects_title: "شغل حقيقي، مبني ومُختبَر",
-      projects_sub: "منتجان كاملان صُمّما وبُنيا من الصفر، مع مئات الاختبارات الآلية ومعاينات حية.",
-      mock_url: "classuna — لوحة تحكم الأكاديمية", mock_students: "طالب نشط",
-      mock_courses: "كورس منشور", mock_completion: "نسبة إكمال",
-      mock_live: "بث مباشر الآن — تعليقات وميكروفون بموافقة المدرّس",
-      classuna_kicker: "منصة تعليمية · SaaS متعددة العملاء", classuna_name: "كلاسونا",
-      classuna_desc: "منصة تعليمية احترافية تُباع باشتراك شهري لعدة عملاء: كل أكاديمية لها هويتها وطلابها وكورساتها وبياناتها منفصلة تماماً، مع فصل صارم بين واجهات المالك والعميل والمدرّس والطالب وولي الأمر.",
-      classuna_f1: "تسجيل ذاتي للعملاء والطلاب مع اختيار البلد والباقة",
-      classuna_f2: "باقات اشتراك وفترة تجربة وحدود استخدام دقيقة",
-      classuna_f3: "كورسات وفيديو محمي بعلامة مائية متحركة",
-      classuna_f4: "اختبارات وبنك أسئلة وتقارير وشهادات قابلة للتحقق",
-      classuna_f5: "بث مباشر بتعليقات وميكروفون بموافقة المدرّس",
-      classuna_f6: "دردشة معزولة لكل أكاديمية ودفع طلاب وأكواد تفعيل",
-      tag_security: "أمان عالٍ", classuna_tests: "211 اختباراً آلياً",
-      posters_aria: "أمثلة توضيحية لقوالب فيديو ترند في فيدورا",
-      poster_dance: "رقصة الشارع", poster_action: "بطل أكشن",
-      poster_astro: "رائد فضاء", poster_football: "نجم كرة",
-      poster_dance_alt: "مثال توضيحي: قالب رقصة الشارع",
-      poster_action_alt: "مثال توضيحي: قالب بطل أكشن",
-      poster_astro_alt: "مثال توضيحي: قالب رائد فضاء",
-      poster_football_alt: "مثال توضيحي: قالب نجم كرة",
-      poster_note: "بوسترات أمثلة توضيحية لقوالب الترند",
-      vidora_kicker: "ذكاء اصطناعي · توليد فيديو", vidora_name: "فيدورا",
-      vidora_desc: "تطبيق توليد فيديوهات بالذكاء الاصطناعي لكل أنواع الفيديو، بواجهة عربية سهلة على نمط Google Flow وقائمة همبرغر منظمة — العميل يشترك شهرياً ويأخذ رصيداً على قد اشتراكه.",
-      vidora_f1: "كل أنواع الفيديو: سوشيال، إعلانات، شروحات، أفلام قصيرة",
-      vidora_f2: "تعليق صوتي بكل اللهجات العربية ولغات العالم",
-      vidora_f3: "قوالب ترند «حط نفسك مكانها» بدمج وجهك من صورتك",
-      vidora_f4: "رفع صورة مرجعية داخل البرومبت ومستويات جودة واضحة",
-      vidora_f5: "فحص جودة تلقائي قبل التسليم وإعادة مجانية للقطة الفاشلة",
-      vidora_f6: "معرض «فيديوهاتي» وأسعار شفافة بالرصيد",
-      tag_ai: "ذكاء اصطناعي", tag_dialects: "لهجات عربية", vidora_tests: "328 اختباراً آلياً",
-      services_eyebrow: "✦ الخدمات", services_title: "إيه اللي أقدر أبنيه لك؟",
-      services_sub: "من الفكرة الأولى إلى منتج منشور يعمل — بترتيب احترافي وسهولة استخدام من أول نقرة.",
-      svc1_title: "منصة تعليمية متكاملة",
-      svc1_desc: "أكاديميتك الخاصة: كورسات وفيديو محمي واختبارات وبث مباشر ودردشة ودفع طلاب ولوحات تحكم منفصلة لكل دور.",
-      svc2_title: "تطبيق ذكاء اصطناعي",
-      svc2_desc: "تطبيقات توليد محتوى وفيديو وصوت بواجهة عربية، نظام رصيد واشتراكات، وربط جاهز بمزودي النماذج.",
-      svc3_title: "موقع أو تطبيق ويب",
-      svc3_desc: "موقع أو تطبيق ويب سريع ومتجاوب مع الموبايل، بتصميم فاخر وتجربة استخدام مدروسة من أول شاشة.",
-      svc4_title: "لوحة تحكم ونظام إدارة",
-      svc4_desc: "لوحات تحكم منظمة بصلاحيات دقيقة وتقارير وإحصاءات — كل مستخدم يرى ما يخصه فقط.",
-      svc5_title: "من فكرة إلى منتج كامل",
-      svc5_desc: "عندك فكرة؟ نحوّلها معاً إلى منتج ويب كامل: تخطيط، بناء خطوة بخطوة، اختبارات، ونشر على Vercel.",
-      skills_eyebrow: "✦ المهارات", skills_title: "أدواتي في الشغل",
-      skill_rtl: "واجهات عربية RTL", skill_security: "أمان حسابات وبيانات",
-      skill_tests: "اختبارات آلية شاملة", skill_deploy: "نشر Vercel وGitHub",
-      skill_ui: "تصميم واجهات احترافية", skill_billing: "أنظمة اشتراكات ورصيد",
-      skill_tenant: "عزل بيانات متعدد العملاء",
-      contact_eyebrow: "✦ تواصل", contact_title: "عندك مشروع في بالك؟",
-      contact_sub: "كلمني على منصات العمل الحر وخلينا نحوّل فكرتك لمنتج حقيقي — خطوة بخطوة، وبمراجعة كل مرحلة معاك.",
-      contact_khamsat: "اطلبني على خمسات", contact_mostaql: "اطلبني على مستقل",
-      contact_mail_label: "أو راسلني على:",
-      footer_line: "✦ ايمن — منصات تعليمية وتطبيقات ذكاء اصطناعي",
-      footer_small: "بُني بعناية: واجهة عربية كاملة، أمان عالٍ، ومئات الاختبارات الآلية."
+      skip:"تخطَّ إلى المحتوى", navProjects:"المشاريع", navServices:"الخدمات", navSkills:"المهارات", navContact:"تواصل", startProject:"ابدأ مشروعك",
+      availability:"متاح لبناء منتجات رقمية جادة", role:"مطوّر منصات وتطبيقات ذكاء اصطناعي",
+      heroLead:"أحوّل الأفكار إلى منتجات رقمية تبيع: منصات SaaS متعددة العملاء، تطبيقات فيديو بالذكاء الاصطناعي، وأنظمة مؤسسية آمنة بواجهات عربية وإنجليزية لا تُربك المستخدم.",
+      seeWork:"استكشف المشاريع", whatsappMe:"كلمني واتساب", proof1:"أمان وصلاحيات صارمة", proof2:"اختبارات آلية شاملة", proof3:"عربي / English", proof4:"تجربة بيع واضحة",
+      signalLabel:"من الفكرة إلى منتج قابل للبيع", signalTitle:"بنية. واجهة. أمان. إطلاق.", testsShort:"اختباراً آلياً",
+      miniClassuna:"منصة تعليمية SaaS", miniVidora:"فيديو بالذكاء الاصطناعي", miniRenewal:"حوكمة تجديد العقود", miniFa:"موقع تنفيذي مؤسسي",
+      statTests:"اختباراً آلياً يحمي المنتج", statProjects:"مشاريع رقمية متكاملة", statSaas:"منصتا SaaS بباقات واشتراكات", statLang:"واجهات عربية وإنجليزية أصلية",
+      projectsKicker:"أعمال مختارة", projectsTitle:"منتجات حقيقية، لا نماذج للعرض فقط", projectsLead:"كل مشروع مبني حول نتيجة تجارية واضحة: بيع الاشتراكات، توليد المحتوى، منع خسارة العقود، وبناء حضور مؤسسي موثوق.",
+      classunaType:"منصة تعليمية SaaS", classunaPitch:"منصة واحدة تبيعها لمعلمين وسناتر ومدارس، وكل عميل يحصل على أكاديميته وطلابه ومدفوعاته في مساحة معزولة تماماً.",
+      classunaF1:"تسجيل ذاتي وباقات اشتراك وتجربة مجانية", classunaF2:"كورسات واختبارات وبث مباشر ودردشة ومايك بإذن المضيف", classunaF3:"دفع الطلاب للعميل مباشرة وأكواد تفعيل", classunaF4:"حماية محتوى بعلامة مائية وفصل صارم للأدوار",
+      dashTitle:"لوحة الأكاديمية", liveNow:"بث مباشر", students:"الطلاب", courses:"الكورسات", sales:"المبيعات",
+      vidoraType:"تطبيق ذكاء اصطناعي", vidoraPitch:"استوديو فيديو عربي يحوّل الفكرة أو الصورة إلى محتوى جاهز للنشر: إعلانات، سوشيال، شروحات، أفلام قصيرة وفيديوهات ترند يضع فيها المستخدم نفسه مكان الشخصية.",
+      vidoraF1:"تعليق صوتي باللهجات العربية ولغات العالم", vidoraF2:"قوالب ترند بدمج الوجه وأسعار منفصلة بالرصيد", vidoraF3:"فحص جودة تلقائي وإعادة مجانية للقطات الفاشلة", vidoraF4:"مستويات جودة واضحة بدل تعقيد أسماء النماذج",
+      posterDance:"رقصة الشارع", posterAction:"بطل أكشن", posterAstronaut:"رائد فضاء", posterFootball:"نجم كرة", exampleBadge:"أمثلة توضيحية متحركة",
+      renewalType:"منصة مؤسسية", renewalPitch:"مركز قيادة لتجديد العقود يمنع المواعيد المنسية والغرامات والمفاجآت: كل عقد، مالك، اعتماد وتنبيه في مكان واحد قابل للتدقيق.",
+      renewalF1:"تذكيرات آلية قبل المواعيد النهائية بجداول مرنة", renewalF2:"اعتمادات تجديد متعددة المراحل وصلاحيات دقيقة", renewalF3:"سجل تدقيق وامتثال وتحليلات مخاطر وموردين", renewalF4:"تنبيهات بريد وSlack وTeams وWhatsApp", realScreenshot:"لقطة حقيقية من المنصة",
+      faType:"موقع تنفيذي مؤسسي", faPitch:"حضور رقمي تنفيذي لشركة تدريب واستشارات: صناعة القيادة الاحترافية بخبرة إقليمية رائدة، وبرامج لمجالس الإدارة والإدارات العليا تُقدَّم بثقة ووضوح.",
+      faF1:"برامج قيادة تنفيذية وتطوير إدارات عليا", faF2:"سابقة أعمال ومؤشرات جودة وتقييمات موثقة", faF3:"شهادات إتمام برقم تسلسلي قابل للتحقق", faF4:"تجربة عربية مؤسسية سريعة ومتجاوبة", visitSite:"زيارة الموقع الحقيقي",
+      faCardKicker:"بيت الخبرة في القيادة الاحترافية", faCardTitle:"صناعة القيادة الاحترافية بخبرة إقليمية رائدة", faYears:"عاماً في التدريب التنفيذي", faRating:"التقييم العام للمدرب", faB2b:"تخصيص كامل للمؤسسات",
+      servicesKicker:"ماذا أبني لك؟", servicesTitle:"خدمات مصممة لتتحول إلى إيراد", servicesLead:"لا أسلّم صفحات جميلة فقط؛ أبني التدفق الكامل: مستخدم يفهم، يدفع، يستخدم، ويرجع مرة أخرى.",
+      s1t:"منصة تعليمية متكاملة", s1d:"أكاديميات متعددة العملاء، كورسات، بث، اختبارات، دفع وحماية محتوى.",
+      s2t:"تطبيق ذكاء اصطناعي", s2d:"توليد محتوى وفيديو وصوت مع رصيد وباقات وتجربة عربية سهلة.",
+      s3t:"منصة SaaS مؤسسية", s3d:"صلاحيات، اعتمادات، تنبيهات، تقارير وسجل تدقيق يليق بالشركات.",
+      s4t:"موقع شركة تنفيذي", s4d:"حضور موثوق يشرح قيمتك بسرعة ويحوّل الزائر إلى طلب اجتماع.",
+      s5t:"من الفكرة إلى منتج قابل للبيع", s5d:"تحديد النطاق، تجربة المستخدم، البناء، الاختبارات، التسعير بالرصيد أو الاشتراك، ثم الإطلاق والتحسين بناءً على الاستخدام الحقيقي.", discussIdea:"ناقش فكرتك على واتساب",
+      skillsKicker:"القدرات", skillsTitle:"هندسة منتج، لا مجرد كود", skillsLead:"أجمع بين منطق الأعمال، الأمان، الواجهة العربية، والاختبارات حتى لا ينهار المنتج عند أول عميل حقيقي.",
+      skillSaas:"SaaS متعدد العملاء", skillAi:"تكاملات ذكاء اصطناعي", skillSecurity:"أمان وصلاحيات", skillRtl:"واجهات عربية RTL", skillTests:"اختبارات آلية", skillPayments:"باقات ودفع ورصيد", skillDash:"لوحات تحكم وتقارير",
+      contactKicker:"عندك فكرة تستحق التنفيذ؟", contactTitle:"لنبنِ منتجاً يليق بطموحك", contactLead:"أرسل فكرتك أو المشكلة التي تريد حلها، وسنحوّلها إلى خطة منتج واضحة: ماذا يُبنى أولاً، كيف يبيع، وما الذي يمكن تأجيله.",
+      chatWhatsapp:"ابدأ محادثة واتساب", khamsatSoon:"خمسات — قريباً", mostaqlSoon:"مستقل — قريباً",
+      footerText:"منصات وتطبيقات ذكاء اصطناعي تُبنى لتُستخدم وتُباع.", floatWa:"واتساب",
+      pageTitle:"aymanabouzekry — مطوّر منصات وتطبيقات ذكاء اصطناعي"
     },
     en: {
-      _title: "Ayman — Educational Platforms & AI Apps Developer",
-      _name: "Ayman",
-      brand: "Ayman", brand_aria: "Ayman — home", nav_aria: "Site sections",
-      nav_projects: "Projects", nav_services: "Services", nav_skills: "Skills", nav_contact: "Contact me",
-      hero_eyebrow: "✦ Welcome to my space",
-      hero_role: "Educational Platforms & AI Apps Developer",
-      hero_tagline: "I build complete web products from idea to launch — effortless Arabic-first interfaces, strong security, and automated tests that prove everything works before it reaches you.",
-      hero_cta_work: "See my work", hero_cta_contact: "Contact me", scroll_aria: "Scroll down",
-      stats_aria: "Quick numbers",
-      stat_projects: "Complete products", stat_tests: "Passing automated tests",
-      stat_rtl: "Full Arabic RTL interfaces", stat_security: "Strong account & data security",
-      projects_eyebrow: "✦ Projects", projects_title: "Real work, built and tested",
-      projects_sub: "Two complete products designed and built from scratch, with hundreds of automated tests and live previews.",
-      mock_url: "classuna — academy dashboard", mock_students: "Active students",
-      mock_courses: "Published courses", mock_completion: "Completion rate",
-      mock_live: "Live now — comments & mic with teacher approval",
-      classuna_kicker: "Educational platform · Multi-client SaaS", classuna_name: "Classuna",
-      classuna_desc: "A professional educational platform sold by monthly subscription to many clients: every academy gets its own branding, students, courses and fully isolated data, with strict separation between owner, client, teacher, student and parent interfaces.",
-      classuna_f1: "Self-registration for clients and students, with country and plan selection",
-      classuna_f2: "Subscription plans, free trial and precise usage limits",
-      classuna_f3: "Courses and video protected by a moving watermark",
-      classuna_f4: "Quizzes, question bank, reports and verifiable certificates",
-      classuna_f5: "Live streaming with comments and mic by teacher approval",
-      classuna_f6: "Isolated chat per academy, student payments and activation codes",
-      tag_security: "High security", classuna_tests: "211 automated tests",
-      posters_aria: "Illustrative examples of Vidora trend video templates",
-      poster_dance: "Street Dance", poster_action: "Action Hero",
-      poster_astro: "Astronaut", poster_football: "Football Star",
-      poster_dance_alt: "Illustrative example: Street Dance template",
-      poster_action_alt: "Illustrative example: Action Hero template",
-      poster_astro_alt: "Illustrative example: Astronaut template",
-      poster_football_alt: "Illustrative example: Football Star template",
-      poster_note: "Illustrative example posters for trend templates",
-      vidora_kicker: "Artificial intelligence · Video generation", vidora_name: "Vidora",
-      vidora_desc: "An AI video generation app for every kind of video, with an effortless Arabic interface in the style of Google Flow and an organized hamburger menu — clients subscribe monthly and get credits matching their plan.",
-      vidora_f1: "Every video type: social, ads, explainers, short films",
-      vidora_f2: "Voice-over in all Arabic dialects and world languages",
-      vidora_f3: "“Put yourself in it” trend templates that blend your face from your photo",
-      vidora_f4: "Reference image upload inside the prompt and clear quality tiers",
-      vidora_f5: "Automatic quality check before delivery and free regeneration of failed shots",
-      vidora_f6: "“My videos” gallery and transparent credit pricing",
-      tag_ai: "Artificial intelligence", tag_dialects: "Arabic dialects", vidora_tests: "328 automated tests",
-      services_eyebrow: "✦ Services", services_title: "What can I build for you?",
-      services_sub: "From the first idea to a published, working product — professionally organized and easy to use from the first click.",
-      svc1_title: "Complete educational platform",
-      svc1_desc: "Your own academy: courses, protected video, quizzes, live streaming, chat, student payments and separate dashboards for every role.",
-      svc2_title: "AI application",
-      svc2_desc: "Content, video and voice generation apps with an Arabic interface, credit and subscription systems, and ready integration with model providers.",
-      svc3_title: "Website or web app",
-      svc3_desc: "A fast, mobile-responsive website or web app with a luxurious design and a carefully crafted experience from the first screen.",
-      svc4_title: "Dashboard & management system",
-      svc4_desc: "Organized dashboards with precise permissions, reports and statistics — every user sees only what belongs to them.",
-      svc5_title: "From idea to complete product",
-      svc5_desc: "Have an idea? We turn it together into a complete web product: planning, step-by-step building, testing, and deployment on Vercel.",
-      skills_eyebrow: "✦ Skills", skills_title: "My tools of the trade",
-      skill_rtl: "Arabic RTL interfaces", skill_security: "Account & data security",
-      skill_tests: "Comprehensive automated tests", skill_deploy: "Vercel & GitHub deployment",
-      skill_ui: "Professional UI design", skill_billing: "Subscription & credit systems",
-      skill_tenant: "Multi-client data isolation",
-      contact_eyebrow: "✦ Contact", contact_title: "Have a project in mind?",
-      contact_sub: "Message me on freelance platforms and let's turn your idea into a real product — step by step, reviewing every stage with you.",
-      contact_khamsat: "Hire me on Khamsat", contact_mostaql: "Hire me on Mostaql",
-      contact_mail_label: "Or email me at:",
-      footer_line: "✦ Ayman — Educational platforms & AI applications",
-      footer_small: "Built with care: full Arabic interface, high security, and hundreds of automated tests."
+      skip:"Skip to content", navProjects:"Projects", navServices:"Services", navSkills:"Skills", navContact:"Contact", startProject:"Start a project",
+      availability:"Available for serious digital products", role:"Platform & AI App Developer",
+      heroLead:"I turn ideas into digital products that sell: multi-client SaaS platforms, AI video applications, and secure enterprise systems with Arabic and English interfaces users instantly understand.",
+      seeWork:"Explore projects", whatsappMe:"Chat on WhatsApp", proof1:"Strict security & permissions", proof2:"Comprehensive automated tests", proof3:"Arabic / English", proof4:"A clear path to purchase",
+      signalLabel:"From idea to a sellable product", signalTitle:"Architecture. Interface. Security. Launch.", testsShort:"automated tests",
+      miniClassuna:"Education SaaS platform", miniVidora:"AI video generation", miniRenewal:"Contract renewal governance", miniFa:"Executive corporate website",
+      statTests:"automated tests protecting the product", statProjects:"complete digital projects", statSaas:"SaaS platforms with plans & subscriptions", statLang:"native Arabic and English interfaces",
+      projectsKicker:"Selected work", projectsTitle:"Real products, not display mockups", projectsLead:"Every project is built around a commercial outcome: selling subscriptions, generating content, preventing contract losses, and building trusted corporate presence.",
+      classunaType:"Education SaaS Platform", classunaPitch:"One platform to sell to teachers, centers, and schools—each client gets their own academy, students, and payments in a fully isolated workspace.",
+      classunaF1:"Self-registration, subscription plans, and a free trial", classunaF2:"Courses, quizzes, live classes, chat, and host-approved microphones", classunaF3:"Student payments go directly to the client, plus activation codes", classunaF4:"Watermarked content protection and strict role separation",
+      dashTitle:"Academy dashboard", liveNow:"Live now", students:"Students", courses:"Courses", sales:"Sales",
+      vidoraType:"AI Application", vidoraPitch:"An Arabic video studio that turns an idea or photo into publish-ready content: ads, social clips, explainers, short films, and trend videos that place the user inside the scene.",
+      vidoraF1:"Voice-over in Arabic dialects and world languages", vidoraF2:"Face-swap trend templates with separate credit pricing", vidoraF3:"Automatic quality checks and free regeneration for failed shots", vidoraF4:"Clear quality tiers instead of confusing model names",
+      posterDance:"Street Dance", posterAction:"Action Hero", posterAstronaut:"Astronaut", posterFootball:"Football Star", exampleBadge:"Animated illustrative examples",
+      renewalType:"Enterprise Platform", renewalPitch:"A contract-renewal command center that prevents forgotten deadlines, penalties, and surprises—every contract, owner, approval, and alert in one auditable place.",
+      renewalF1:"Automated pre-deadline reminders with flexible schedules", renewalF2:"Multi-stage renewal approvals and precise permissions", renewalF3:"Audit trail, compliance, vendor and risk analytics", renewalF4:"Email, Slack, Teams, and WhatsApp alerts", realScreenshot:"Real platform screenshot",
+      faType:"Executive Corporate Website", faPitch:"An executive digital presence for a training and consulting firm: professional leadership built on leading regional expertise, with programs for boards and senior management presented with confidence and clarity.",
+      faF1:"Executive leadership and senior-management programs", faF2:"Track record, quality indicators, and documented evaluations", faF3:"Completion certificates with verifiable serial numbers", faF4:"Fast, responsive Arabic corporate experience", visitSite:"Visit the live website",
+      faCardKicker:"The house of expertise in professional leadership", faCardTitle:"Building professional leadership with leading regional expertise", faYears:"years in executive training", faRating:"overall trainer rating", faB2b:"fully tailored for organizations",
+      servicesKicker:"What can I build for you?", servicesTitle:"Services designed to become revenue", servicesLead:"I do not deliver pretty pages alone; I build the complete flow—a user who understands, pays, succeeds, and comes back.",
+      s1t:"Complete education platform", s1d:"Multi-client academies, courses, live classes, quizzes, payments, and content protection.",
+      s2t:"AI application", s2d:"Content, video, and voice generation with credits, plans, and an effortless Arabic experience.",
+      s3t:"Enterprise SaaS platform", s3d:"Permissions, approvals, alerts, reports, and an audit trail worthy of serious companies.",
+      s4t:"Executive company website", s4d:"A trusted presence that explains your value fast and turns visitors into meeting requests.",
+      s5t:"From idea to sellable product", s5d:"Scope, user experience, build, testing, credit or subscription pricing, launch, and improvement based on real usage.", discussIdea:"Discuss your idea on WhatsApp",
+      skillsKicker:"Capabilities", skillsTitle:"Product engineering, not just code", skillsLead:"I combine business logic, security, Arabic interface design, and testing so the product does not collapse with its first real customer.",
+      skillSaas:"Multi-tenant SaaS", skillAi:"AI integrations", skillSecurity:"Security & permissions", skillRtl:"Arabic RTL interfaces", skillTests:"Automated testing", skillPayments:"Plans, payments & credits", skillDash:"Dashboards & reports",
+      contactKicker:"Have an idea worth building?", contactTitle:"Let’s build a product worthy of your ambition", contactLead:"Send your idea or the problem you want solved, and we will turn it into a clear product plan: what to build first, how it sells, and what can wait.",
+      chatWhatsapp:"Start a WhatsApp chat", khamsatSoon:"Khamsat — soon", mostaqlSoon:"Mostaql — soon",
+      footerText:"Platforms and AI applications built to be used—and sold.", floatWa:"WhatsApp",
+      pageTitle:"aymanabouzekry — Platform & AI App Developer"
     }
   };
 
-  function buildHeroName(name) {
-    var h1 = document.getElementById("hero-name");
-    if (!h1) return;
-    h1.setAttribute("aria-label", name);
-    h1.innerHTML = "";
-    name.split("").forEach(function (ch, i) {
-      var span = document.createElement("span");
-      span.className = "hero-letter";
-      span.style.animationDelay = (0.1 + i * 0.14) + "s";
-      span.textContent = ch === " " ? "\u00A0" : ch;
-      h1.appendChild(span);
-    });
-  }
+  let lang = "ar";
+  try { lang = localStorage.getItem("portfolio-lang") || "ar"; } catch (_) {}
+  if (!translations[lang]) lang = "ar";
 
-  function applyLang(lang) {
-    var dict = I18N[lang] || I18N.ar;
+  function applyLanguage(next) {
+    lang = translations[next] ? next : "ar";
+    const dict = translations[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = dict._title;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i18n")];
-      if (v != null) el.textContent = v;
+    document.title = dict.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const value = dict[el.dataset.i18n];
+      if (value) el.textContent = value;
     });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i18n-aria")];
-      if (v != null) el.setAttribute("aria-label", v);
-    });
-    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i18n-alt")];
-      if (v != null) el.setAttribute("alt", v);
-    });
-    document.querySelectorAll("[data-lang-opt]").forEach(function (el) {
-      el.classList.toggle("active", el.getAttribute("data-lang-opt") === lang);
-    });
-    buildHeroName(dict._name);
-    try { localStorage.setItem("portfolio-lang", lang); } catch (e) { /* ignore */ }
+    document.querySelector(".lang-ar")?.classList.toggle("active", lang === "ar");
+    document.querySelector(".lang-en")?.classList.toggle("active", lang === "en");
+    try { localStorage.setItem("portfolio-lang", lang); } catch (_) {}
   }
+  document.getElementById("langToggle")?.addEventListener("click", () => applyLanguage(lang === "ar" ? "en" : "ar"));
+  applyLanguage(lang);
 
-  var savedLang = "ar";
-  try { savedLang = localStorage.getItem("portfolio-lang") || "ar"; } catch (e) { /* ignore */ }
-  if (savedLang !== "ar" && savedLang !== "en") savedLang = "ar";
-  applyLang(savedLang);
-
-  var langBtn = document.getElementById("lang-toggle");
-  if (langBtn) {
-    langBtn.addEventListener("click", function () {
-      var next = document.documentElement.lang === "ar" ? "en" : "ar";
-      applyLang(next);
-    });
+  // Animated starfield with twinkle, drift, parallax and occasional meteors.
+  const canvas = document.getElementById("stars");
+  const ctx = canvas?.getContext("2d");
+  let stars = [], meteors = [], w = 0, h = 0, pointerX = 0, pointerY = 0;
+  function resizeStars() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + "px"; canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(260, Math.floor(w * h / 6500));
+    stars = Array.from({length: count}, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.7 + .25, a: Math.random() * .75 + .2,
+      phase: Math.random() * Math.PI * 2, speed: Math.random() * .018 + .004,
+      drift: Math.random() * .08 + .015, depth: Math.random() * .8 + .2,
+      color: Math.random() < .16 ? "245,196,81" : Math.random() < .22 ? "167,139,250" : "255,255,255"
+    }));
   }
-
-  /* ===== خلفية النجوم ===== */
-  var canvas = document.getElementById("stars");
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext("2d");
-    var W = 0, H = 0, stars = [], meteors = [], lastMeteor = 0;
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildStars();
-    }
-
-    function buildStars() {
-      var count = Math.min(260, Math.floor((W * H) / 6500));
-      stars = [];
-      for (var i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: Math.random() * 1.6 + 0.3,
-          base: Math.random() * 0.55 + 0.25,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.9 + 0.25,
-          drift: Math.random() * 0.05 + 0.008,
-          hue: Math.random()
-        });
+  function spawnMeteor() {
+    meteors.push({x: Math.random() * w * .75 + w * .2, y: -30, vx: -(Math.random() * 5 + 6), vy: Math.random() * 4 + 6, life: 1});
+  }
+  function drawStars(time = 0) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      if (!reduced) {
+        s.y += s.drift; s.x -= s.drift * .25;
+        if (s.y > h + 4) { s.y = -4; s.x = Math.random() * w; }
+        if (s.x < -4) s.x = w + 4;
       }
+      const twinkle = reduced ? 1 : .62 + Math.sin(time * s.speed + s.phase) * .38;
+      const x = s.x + pointerX * 14 * s.depth;
+      const y = s.y + pointerY * 10 * s.depth;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${s.color},${(s.a * twinkle).toFixed(3)})`;
+      ctx.shadowBlur = s.r > 1.45 ? 12 : 0;
+      ctx.shadowColor = `rgba(${s.color},.9)`;
+      ctx.arc(x, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
     }
-
-    function starColor(s, alpha) {
-      if (s.hue > 0.86) return "rgba(245,196,81," + alpha + ")";   // ذهبي
-      if (s.hue > 0.72) return "rgba(196,181,253," + alpha + ")";  // بنفسجي فاتح
-      return "rgba(255,255,255," + alpha + ")";
+    ctx.shadowBlur = 0;
+    if (!reduced && Math.random() < .006 && meteors.length < 2) spawnMeteor();
+    meteors = meteors.filter(m => m.life > 0 && m.y < h + 80);
+    for (const m of meteors) {
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 13, m.y - m.vy * 13);
+      grad.addColorStop(0, `rgba(255,255,255,${.95 * m.life})`);
+      grad.addColorStop(.35, `rgba(245,196,81,${.55 * m.life})`);
+      grad.addColorStop(1, "rgba(139,92,246,0)");
+      ctx.strokeStyle = grad; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 13, m.y - m.vy * 13); ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= .012;
     }
-
-    function spawnMeteor(now) {
-      meteors.push({
-        x: Math.random() * W * 0.7 + W * 0.2,
-        y: Math.random() * H * 0.3,
-        vx: -(Math.random() * 5 + 6),
-        vy: Math.random() * 3 + 3.5,
-        life: 1
-      });
-      lastMeteor = now;
-    }
-
-    function draw(now) {
-      ctx.clearRect(0, 0, W, H);
-      var t = now / 1000;
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        var tw = 0.55 + 0.45 * Math.sin(t * s.speed * 2 + s.phase);
-        var alpha = Math.max(0.05, s.base * tw);
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = starColor(s, alpha.toFixed(3));
-        ctx.shadowBlur = s.r > 1.4 ? 8 : 0;
-        ctx.shadowColor = starColor(s, "0.9");
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        if (!reduced) {
-          s.y += s.drift;
-          s.x -= s.drift * 0.35;
-          if (s.y > H + 4) { s.y = -4; s.x = Math.random() * W; }
-          if (s.x < -4) { s.x = W + 4; }
-        }
-      }
-      // شهب أحياناً
-      if (!reduced && now - lastMeteor > 4200 && Math.random() < 0.012) spawnMeteor(now);
-      meteors = meteors.filter(function (m) { return m.life > 0; });
-      for (var j = 0; j < meteors.length; j++) {
-        var m = meteors[j];
-        var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
-        grad.addColorStop(0, "rgba(255,255,255," + (0.95 * m.life) + ")");
-        grad.addColorStop(0.35, "rgba(245,196,81," + (0.55 * m.life) + ")");
-        grad.addColorStop(1, "rgba(139,92,246,0)");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(m.x, m.y);
-        ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14);
-        ctx.stroke();
-        m.x += m.vx;
-        m.y += m.vy;
-        m.life -= 0.016;
-      }
-      if (!reduced) requestAnimationFrame(draw);
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-    if (reduced) {
-      draw(0); // رسم ثابت مرة واحدة
-    } else {
-      requestAnimationFrame(draw);
-    }
+    if (!reduced) requestAnimationFrame(drawStars);
   }
+  resizeStars(); drawStars();
+  window.addEventListener("resize", () => { resizeStars(); if (reduced) drawStars(); }, {passive:true});
+  window.addEventListener("pointermove", (e) => {
+    pointerX = e.clientX / Math.max(w, 1) - .5;
+    pointerY = e.clientY / Math.max(h, 1) - .5;
+    const glow = document.querySelector(".cursor-glow");
+    if (glow && !reduced) { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }
+  }, {passive:true});
 
-  /* ===== الظهور التدريجي عند التمرير ===== */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry, idx) {
-        if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = (idx % 4) * 90 + "ms";
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  // Scroll progress.
+  const bar = document.getElementById("progressBar");
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
   }
+  window.addEventListener("scroll", updateProgress, {passive:true}); updateProgress();
 
-  /* ===== عدّادات الأرقام ===== */
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    var prefix = el.getAttribute("data-prefix") || "";
-    if (isNaN(target)) return;
-    if (reduced) { el.textContent = prefix + target; return; }
-    var start = null, dur = 1500;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + Math.round(target * eased);
-      if (p < 1) requestAnimationFrame(step);
+  // Reveal on scroll.
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  // Animated counters.
+  function animateCounter(el) {
+    const target = Number(el.dataset.count || 0);
+    if (reduced) { el.textContent = target.toLocaleString("en-US"); return; }
+    const start = performance.now(), duration = 1500;
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(tick);
     }
-    requestAnimationFrame(step);
+    requestAnimationFrame(tick);
   }
-  var counters = document.querySelectorAll("[data-count]");
-  if ("IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          cio.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { cio.observe(el); });
-  } else {
-    counters.forEach(animateCount);
-  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { animateCounter(entry.target); counterObserver.unobserve(entry.target); }
+    });
+  }, {threshold:.55});
+  document.querySelectorAll(".counter").forEach(el => counterObserver.observe(el));
 
-  /* ===== ميلان ثلاثي الأبعاد خفيف عند hover ===== */
-  if (!reduced && window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".tilt").forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform =
-          "perspective(1100px) rotateY(" + (px * -5) + "deg) rotateX(" + (py * 5) + "deg) translateY(-4px)";
+  // Gentle 3D tilt on large project cards.
+  if (!reduced && window.matchMedia("(pointer:fine)").matches) {
+    document.querySelectorAll(".tilt").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(1200px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateY(-3px)`;
       });
-      card.addEventListener("mouseleave", function () {
-        card.style.transform = "";
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        el.style.transform = `translate(${x * .08}px, ${y * .14 - 2}px)`;
       });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
     });
   }
 })();
